@@ -1,6 +1,6 @@
 # Alpha 0.1 roadmap and task queue
 
-The repository is the project record. This queue sets order and ownership. The [project guide](project.md) records what ships today, its evidence and design constraints. **ARCH-1 build 5 is in review. QA-1 is next for physical iPhone and iPad testing.**
+The repository is the project record. This queue sets order and ownership. The [project guide](project.md) records what ships today, its evidence and design constraints. **ARCH-1 build 5 and WF-2 are merged. QA-1 is active and waits on the owner's iPhone and iPad sessions.**
 
 ## Release goals
 
@@ -17,15 +17,15 @@ The repository is the project record. This queue sets order and ownership. The [
 | ID | Owner | State | Deliverable and acceptance |
 | --- | --- | --- | --- |
 | WF-1 | Lead | Approved and merged | Five specialists, two-child cap, lead-only delegation and handoff conventions. [Setup PR](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/2) |
-| WF-2 | Lead | In review on `claude/wf-2-claude-team` · owner chose Claude | Move the team from Codex to Claude: `CLAUDE.md`, six agents in `.claude/agents/` (adds a read-only `reviewer`), file ownership from [Code layout](project.md#code-layout), `node tests/run-all.cjs`. `.codex/` retired. |
+| WF-2 | Lead | [Merged](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/10) · owner chose Claude | Move the team from Codex to Claude: `CLAUDE.md`, six agents in `.claude/agents/` (adds a read-only `reviewer`), file ownership from [Code layout](project.md#code-layout), `node tests/run-all.cjs`. `.codex/` retired. |
 | 1 · ROAD-1 | Lead | Merged | Reconciled the roadmap with the implemented game. [Roadmap PR](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/3) |
 | 2 · ART-1 | Art and Asset Designer → lead | Completed, approved and merged | Shared Watchfort hobgoblin sprite integrated and checked on desktop and phone-sized boards. [Merged PR](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/4) |
 | 3 · BOSS-3 | Game Developer → lead | [Merged](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/6) · owner playtest in progress | Verify the Warlord's warning and standard decision in human play. |
 | 4 · BAL-1 | Balance Analyst → lead | Automated evidence merged in [#7](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/7) · human evidence open | [Paired results for three routes and three bosses](project.md#bal-1-results-on-build-2). Add the owner's human observations when available. The first-floor target remains open. |
 | 5 · ENC-1 | Game Developer → lead | Build 3 merged in [#7](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/7) | [Seeded variety and stability results](project.md#enc-1-encounter-variety-and-stability). Check the seed-5 Warrens sequence on a fresh expedition. |
 | 6 · UI-1 | UI/UX Designer → lead | Build 4 [merged](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/7) | [Six-surface interface audit](project.md#ui-1-interface-audit-on-build-4). Browser checks passed. Physical-device checks are queued under QA-1. |
-| 6a · ARCH-1 | Lead | Build 5 in review on `claude/arch-1-split` · owner approved the split | Split `index.html` into `css/style.css` and twelve `js/` files with no build step. Acceptance: byte-identical seeded regression and balance output, `tests/structure.cjs` load-order check, eight-viewport browser audit. See [Code layout](project.md#code-layout). |
-| 7 · QA-1 | QA and Testing Engineer | Queued | Play on iPhone and iPad. Record device, OS/browser, orientation, seed, party, touch targets, scroll behavior and save/reload. Cover draft through boss, reward and journal. Run relevant regressions and log blockers. |
+| 6a · ARCH-1 | Lead | Build 5 [merged](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/8) · Pages deployed `c112de1` | Split `index.html` into `css/style.css` and twelve `js/` files with no build step. Acceptance: byte-identical seeded regression and balance output, `tests/structure.cjs` load-order check, eight-viewport browser audit. See [Code layout](project.md#code-layout). |
+| 7 · QA-1 | Owner (devices) → QA and Testing Engineer → lead | **Active** · waiting on owner device sessions | Play on iPhone and iPad. Record device, OS/browser, orientation, seed, party, touch targets, scroll behavior and save/reload. Cover draft through boss, reward and journal. Run relevant regressions and log blockers. |
 | 8 · REL-1 | Lead | Queued | Review release evidence for all goals, including human pacing, device usability and boss difficulty. Resolve release blockers and present Alpha 0.1 for owner approval. |
 
 **Evidence vocabulary.** Implemented means a reachable code path exists. Tested names a check and its scope. Playtested requires a human observation with its source. Approved records an owner decision. Queued, ready and in review describe work state. Passing a harness alone cannot close a playtest or release gate.
@@ -67,6 +67,20 @@ The repository is the project record. This queue sets order and ownership. The [
 
 **WF-2 handoff · Lead → owner.** Owner chose to move development from Codex to Claude on November 28, 2026. Branch `claude/wf-2-claude-team` sits on top of ARCH-1. `CLAUDE.md` replaces the Codex instructions, and `AGENTS.md` now points to it. The five specialists keep their roles, plus write scopes taken from the file layout. A sixth, read-only `reviewer` checks gameplay, save and balance branches before the owner sees them. The art agent cannot generate images from text. It edits and integrates PNGs and writes briefs when new illustrated art is needed. No playable change, so the build stays at 5. **Checks run:** `node tests/run-all.cjs` passed 18/18.
 
-**Next action.** Merge ARCH-1 and confirm build 5 on Pages, then run QA-1 on physical iPhone and iPad hardware. The owner's build 2 playtest and BAL-1 human evidence remain open.
+**Merge check · Lead, November 30, 2026.** ARCH-1 merged in [#8](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/8) and WF-2 in [#10](https://github.com/johnmchugh1227/Pf2e_roguelike/pull/10). No PRs are open. Actions shows a successful Pages deployment of merge commit `c112de1`. On that commit `node tests/run-all.cjs` passed 18/18 and `node tests/browser/interface.cjs` passed all eight viewports. The cloud session's network could not reach github.io, so the hosted build label is not yet confirmed.
+
+**QA-1 handoff · Lead → owner.** Open the [hosted game](https://johnmchugh1227.github.io/Pf2e_roguelike/) in a private tab and confirm `Alpha 0.1 build 5` beside the seed. Run one session on an iPhone and one on an iPad, each in portrait and in landscape. For each session, record:
+
+1. Device, iOS version, browser, orientation, build label and seed.
+2. Draft: the three heroes chosen and whether every hero card and button could be tapped without zooming.
+3. Room one: move, attack, Read tiles and end turn. Note any target that was too small, a tap that hit the wrong square, or a board that needed sideways scrolling.
+4. Reload mid-battle and confirm it resumes on the same turn with the same HP.
+5. Play through a reward claim and the room-two advancement. Note whether the recipient choices and feat lists fit the screen.
+6. If time allows, reach the room-ten boss for any environment. Note whether the warning squares and the boss action button were readable.
+7. Open the journal at the end of the expedition and note anything missing or cut off.
+
+Send the notes in any form. The lead files blockers as queue items and records the results in the project guide.
+
+**Next action.** Owner: confirm build 5 on Pages and run the QA-1 sessions above. The owner's build 2 Watchfort playtest and BAL-1 human evidence also remain open.
 
 Before a context limit approaches, warn the owner and update the active row with branch/commit, scope, evidence, unresolved decisions and the exact next action. A fresh chat starts here. Follow [repository delegation rules](../CLAUDE.md): one writer per file, up to two specialists, no nested delegation, and a `reviewer` pass before gameplay branches are presented. Escalate major design choices, permissions and unresolved blockers.
